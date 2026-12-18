@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Raíces Flow · Programa</title>
+<meta name="claude:search" content="Programa interactivo del espectáculo Raíces Flow de Flow Barre & More, Plaza Villata, 18 de diciembre de 2026. Muestra el orden de 17 números con filtros por grupo, los grupos con sus docentes y bailarinas, y un buscador de nombres. Colores morado, magenta, naranja y turquesa de inspiración folk mexicana.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Rye&display=swap" rel="stylesheet">
+<style>
+:root{--indigo:#474C9E;--mag:#B8548A;--pur:#6B4A99;--navy:#1E1348;--org:#F58634;--yel:#FDB927;--teal:#3DBFA3;--pink:#EE3E9A;--lav:#E3C4E3;--card:rgba(30,19,72,.38);--bd:rgba(255,255,255,.16);--tx:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:Montserrat,system-ui,sans-serif;color:var(--tx);background:radial-gradient(ellipse at 50% 30%,var(--mag) 0,var(--pur) 55%,var(--indigo) 100%) fixed;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px 60px}
+.hero{text-align:center;padding:48px 8px 28px;position:relative}
+.dots i{position:absolute;border-radius:50%;animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-10px)}}
+.eyebrow{letter-spacing:.35em;font-weight:800;font-size:.72rem;color:var(--lav);text-transform:uppercase}
+h1{font-family:Rye,Georgia,serif;font-weight:400;font-size:clamp(3.2rem,16vw,5.6rem);line-height:.95;margin:14px 0;text-shadow:0 4px 0 rgba(30,19,72,.35)}
+.lema{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;line-height:1.8;max-width:420px;margin:0 auto 18px}
+.pill{display:inline-block;background:var(--yel);color:var(--navy);font-weight:800;letter-spacing:.2em;font-size:.78rem;padding:10px 18px;border-radius:99px;text-transform:uppercase}
+.count{margin-top:14px;font-size:.8rem;letter-spacing:.12em;color:var(--lav);font-weight:600}
+.orn{height:14px;margin:22px auto 0;max-width:320px;background:radial-gradient(circle,var(--org) 4px,transparent 5px) 0 50%/32px 14px repeat-x}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:6px;padding:10px 0;background:linear-gradient(var(--pur),rgba(107,74,153,0));backdrop-filter:blur(6px)}
+nav button{flex:1;font:800 .72rem Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:12px 6px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:#fff;cursor:pointer;transition:.25s}
+nav button.on{background:var(--org);color:var(--navy);border-color:var(--org);transform:translateY(-2px)}
+section{display:none;animation:in .4s}section.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:6px 0 14px;scrollbar-width:none}
+.chip{flex:none;font:600 .72rem Montserrat,sans-serif;padding:8px 14px;border-radius:99px;border:1px solid var(--bd);background:var(--card);color:#fff;cursor:pointer;transition:.2s}
+.chip.on{background:var(--teal);color:var(--navy);border-color:var(--teal)}
+.num{background:var(--card);border:1px solid var(--bd);border-left:5px solid var(--c,var(--org));border-radius:16px;margin-bottom:10px;overflow:hidden;transition:.25s}
+.num.hide{display:none}
+.num>button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;cursor:pointer}
+.n{font-family:Rye,serif;font-size:1.7rem;min-width:2.1rem;color:var(--c,var(--org))}
+.t{flex:1}.t b{display:block;font-weight:800;font-size:1rem;letter-spacing:.03em}
+.t span{font-size:.75rem;color:var(--lav);letter-spacing:.12em;text-transform:uppercase}
+.ar{transition:.3s;font-size:1.1rem;color:var(--lav)}
+.num.open .ar{transform:rotate(180deg)}
+.det{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.det>div{padding:0 16px 16px;font-size:.82rem;line-height:1.7}
+.doc{color:var(--yel);font-weight:600;letter-spacing:.06em;margin-bottom:6px}
+.names{display:flex;flex-wrap:wrap;gap:6px}
+.names em{font-style:normal;background:rgba(255,255,255,.12);padding:4px 10px;border-radius:99px;font-size:.74rem}
+.g{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:12px}
+.g h3{margin:0 0 4px;font-family:Rye,serif;font-weight:400;font-size:1.3rem;color:var(--c)}
+.g .m{font-size:.72rem;letter-spacing:.12em;color:var(--lav);margin-bottom:10px;text-transform:uppercase}
+input{width:100%;font:600 .9rem Montserrat,sans-serif;padding:14px 16px;border-radius:14px;border:1px solid var(--bd);background:var(--card);color:#fff;margin-bottom:14px}
+input::placeholder{color:var(--lav)}
+mark{background:var(--yel);color:var(--navy);border-radius:4px;padding:0 2px}
+.dir{text-align:center;margin-top:20px;font-size:.78rem;letter-spacing:.16em;color:var(--lav);text-transform:uppercase;line-height:2}
+.dir b{color:#fff}
+footer{text-align:center;padding:36px 0 0;font-size:.78rem;letter-spacing:.3em;font-weight:800;text-transform:uppercase}
+footer div{font-family:Rye,serif;letter-spacing:.05em;font-size:1.6rem;margin-top:14px;color:var(--lav);font-weight:400}
+.empty{text-align:center;color:var(--lav);padding:20px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.dots,.orn{display:none}.hero{padding:6px 8px 20px}
+.o2{width:100%;max-width:480px;margin:0 auto;display:block}.o2.b{transform:scaleY(-1)}
+.o2 svg{width:100%;height:auto;display:block;overflow:visible}
+.sw{transform-box:fill-box;transform-origin:50% 100%;animation:sw 5s ease-in-out infinite}
+.sw.r{animation-delay:-2.5s}
+@keyframes sw{50%{transform:rotate(3deg)}}
+.fl2{animation:fl 5s ease-in-out infinite}
+.sp{transform-box:fill-box;transform-origin:50% 50%;animation:sp 14s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.pu{transform-box:fill-box;transform-origin:50% 50%;animation:pu 3s ease-in-out infinite}
+@keyframes pu{50%{transform:scale(1.25)}}
+.tw{animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.35}}
+.side{position:absolute;top:42%;width:46px;z-index:0;opacity:.95}
+.side.l{left:-4px}.side.r{right:-4px;transform:scaleX(-1)}
+.hero>*:not(.o2):not(.side){position:relative;z-index:1}
+@media(max-width:380px){.side{width:34px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero"><div class="o2" id="orT"></div><svg class="side l" id="sdL" viewBox="0 0 50 110"></svg><svg class="side r" id="sdR" viewBox="0 0 50 110"></svg>
+<div class="dots"><i style="width:22px;height:22px;background:var(--yel);left:6%;top:30px"></i><i style="width:14px;height:14px;background:var(--teal);right:10%;top:60px;animation-delay:-2s"></i><i style="width:18px;height:18px;background:var(--pink);left:12%;top:230px;animation-delay:-4s"></i><i style="width:26px;height:26px;background:var(--org);right:6%;top:210px;animation-delay:-1s"></i></div>
+<div class="eyebrow">Flow Barre &amp; More</div>
+<h1>Raíces<br>Flow</h1>
+<p class="lema">La tierra nos dio una historia, la música nos enseñó a compartirla</p>
+<span class="pill">Plaza Villata · 18 Dic 2026</span>
+<div class="count" id="count"></div>
+<div class="orn"></div>
+<div class="o2 b" id="orB"></div></header>
+
+<nav id="nav">
+<button class="on" data-s="prog">Programa</button>
+<button data-s="grp">Grupos</button>
+<button data-s="bus">Buscar</button>
+</nav>
+
+<section id="prog" class="on">
+<div class="chips" id="chips"></div>
+<div id="list"></div>
+</section>
+
+<section id="grp"><div id="groups"></div>
+<div class="dir">Dirección<br><b>Zoe Rubio</b></div></section>
+
+<section id="bus">
+<input id="q" type="search" placeholder="Busca un nombre…" autocomplete="off">
+<div id="res"></div>
+</section>
+
+<footer>¡Gracias!<br>Por estar presente.<div>Flow</div><span style="font-size:.6rem;letter-spacing:.3em;color:var(--lav)">BARRE &amp; MORE</span></footer>
+</div>
+
+<script>
+const G={
+"Flow Crew":{c:"#FDB927",d:"Invitados especiales",n:["Yareni Gutiérrez Ramos","Nicolás León De la Mora","Karolina Becerra Peréz","Oswaldo Aldana Medina","Damian Ortega"]},
+"Grupo A":{c:"#F58634",d:"Miss Debhani Camarena",n:["Mia Victoria Almaraz Nieves","Regina E. González Martín","Sofia Plascencia Salcedo"]},
+"Grupo A1":{c:"#EE3E9A",d:"Miss Angela Coronado",n:["Annia S. González de la Torre","Barbara Ximena Martín Padilla","Victoria Elizabeth Castellanos","Luciana Robles Martín","Mariana Mora Manzo","Regina Delgadillo Rivera","Angela Scarlett Pérez López"]},
+"Grupo B":{c:"#3DBFA3",d:"Miss Zoe Rubio",n:["Danae Díaz Romero","Sarah Padilla Báez Paredes","Kayla Zoe Plascencia Vazquez","Emma Aguirre Peña","Victoria García Navarro","Lua León Rodríguez","Judith G.López González","Lia Martín del Campo","Isabella D’Alessandro Blanco","Ana Pau García Macias","Camila Plascencia Salcedo","Regina Gpe. Miranda López","Sofia Plascencia Delgadillo","Dulce María Rodríguez","Lizeth Cortés Navarro","Angela de la Mora Salas","Aranza Cortés Navarro","María José de la Mora López","Fernanda Padilla Maciel","Sarah Navarro Renteria","Camila Lomelí Plascencia","Susana Goméz Plascencia","Ma. Sophia Navarro Ortega","Sarah M. Lozano Baéz","Fernanda Ortíz","Mathilda Goméz Velazquez","Ariana Vega Lozano","Valentina Martín A la Torre"]},
+"Grupo B1":{c:"#E3C4E3",d:"Angela Coronado",n:["Isabella Aguilar Ramirez","Stephanie N. Espinoza Pinzón"]},
+"Ballet Clásico":{c:"#B9A3FF",d:"Miss Sara Lee Rayas",n:["Miranda Peréz Rubio","Alba Marian Padilla Padilla","Frida I. Franco Jimenéz","Paola González Delgadillo"]}
+};
+const P=[
+["Danza de Visión","Flow Crew",["Flow Crew"]],["Coge el paso","Flow Crew",["Flow Crew"]],
+["Carne y tambor","Grupo B",["Grupo B"]],["Lambada","Grupo A",["Grupo A"]],
+["Latinoamerica","Grupo A1",["Grupo A1"]],["Rhythm is gonna get you","Grupo A",["Grupo A"]],
+["Sway","Grupo Ballet Clásico",["Ballet Clásico"]],["Lost on you","Grupo B",["Grupo B"]],
+["Te estoy Correteando","Grupo B1",["Grupo B1"]],["Beso fruta fresca","Grupo A1",["Grupo A1"]],
+["Magdalena (quimbara)","Grupo B",["Grupo B"]],["Jhonny Glamour","Flow Crew",["Flow Crew"]],
+["Mi Vicio","Trío Grupo B",["Grupo B"]],["Ivony Bonita","Solo Flow",["Flow Crew"]],
+["I like it like that","Dueto Flow",["Flow Crew"]],["Nueva Yol’","Grupal general",Object.keys(G)],
+["Cierre","Flow Crew",["Flow Crew"]]];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const pad=n=>String(n).padStart(2,"0");
+const col=gs=>gs.length>1?"#FDB927":G[gs[0]].c;
+const chipsDef=["Todos","Flow Crew","Grupo A","Grupo A1","Grupo B","Grupo B1","Ballet Clásico","Grupal"];
+$("#chips").innerHTML=chipsDef.map((c,i)=>`<button class="chip${i?"":" on"}" data-f="${c}">${c}</button>`).join("");
+function names(g){return `<div class="doc">${g==="Flow Crew"?"":"Docente · "}${G[g].d}</div><div class="names">${G[g].n.map(x=>`<em>${x}</em>`).join("")}</div>`}
+$("#list").innerHTML=P.map((p,i)=>{
+ const gs=p[2];
+ const det=gs.length>1?`<div class="doc">Participan todos los grupos</div><div class="names">${gs.map(g=>`<em>${g}</em>`).join("")}</div>`
+  :`<div class="doc" style="color:var(--lav);font-size:.72rem;text-transform:uppercase">${gs[0]}</div>${names(gs[0])}`;
+ return `<div class="num" data-g="${gs.length>1?"Grupal":gs[0]}" style="--c:${col(gs)}"><button><span class="n">${pad(i+1)}</span><span class="t"><b>${p[0]}</b><span>${p[1]}</span></span><span class="ar">▾</span></button><div class="det"><div>${det}</div></div></div>`}).join("");
+$("#list").addEventListener("click",e=>{const b=e.target.closest(".num>button");if(!b)return;
+ const n=b.parentNode,d=n.querySelector(".det"),o=n.classList.toggle("open");
+ d.style.maxHeight=o?d.scrollHeight+"px":0});
+$("#chips").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;
+ $$(".chip").forEach(x=>x.classList.toggle("on",x===c));const f=c.dataset.f;
+ $$(".num").forEach(n=>n.classList.toggle("hide",f!=="Todos"&&n.dataset.g!==f&&!(f==="Flow Crew"&&n.dataset.g==="Flow Crew")))});
+$("#groups").innerHTML=Object.entries(G).map(([k,v])=>`<div class="g" style="--c:${v.c}"><h3>${k}</h3><div class="m">${v.n.length} integrantes</div>${names(k)}</div>`).join("");
+$("#nav").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ $$("nav button").forEach(x=>x.classList.toggle("on",x===b));
+ $$("section").forEach(s=>s.classList.toggle("on",s.id===b.dataset.s));scrollTo({top:0})});
+const strip=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+$("#q").addEventListener("input",e=>{const q=strip(e.target.value.trim());const r=$("#res");
+ if(q.length<2){r.innerHTML=`<div class="empty">Escribe al menos 2 letras</div>`;return}
+ const out=[];Object.entries(G).forEach(([g,v])=>v.n.forEach(n=>{if(strip(n).includes(q)){
+  const nums=P.map((p,i)=>p[2].includes(g)?pad(i+1):null).filter(Boolean);
+  const re=new RegExp("("+e.target.value.trim().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","i");
+  out.push(`<div class="g" style="--c:${v.c}"><b>${n}</b><div class="m" style="margin:4px 0 8px">${g}</div><div class="names">${nums.map(x=>`<em>Núm. ${x}</em>`).join("")}</div></div>`)}}));
+ r.innerHTML=out.join("")||`<div class="empty">Sin resultados</div>`});
+$("#res").innerHTML=`<div class="empty">Escribe al menos 2 letras</div>`;
+function orn(p){const half=`<g class="sw"><path d="M18 150C14 80 55 32 118 24C128 84 92 132 18 150Z" fill="url(#${p}l)"/></g>
+<g class="sw r"><path d="M200 152C172 142 132 112 114 76C158 92 186 106 200 152Z" fill="url(#${p}p)"/></g>
+<path d="M92 12C70 28 66 56 88 72C106 56 110 30 92 12Z" fill="#2A1A5E" class="fl2"/>
+<path d="M148 52C128 36 138 12 160 6C170 24 166 42 148 52Z" fill="#3B2275" class="fl2" style="animation-delay:-1.5s"/>
+<g class="sp"><path d="M36 64a22 22 0 1 1 22 22a12 12 0 1 1-12-12" fill="none" stroke="url(#${p}s)" stroke-width="6" stroke-linecap="round"/></g>
+<circle cx="150" cy="24" r="9" fill="#FDB927" class="pu"/><circle cx="60" cy="34" r="6" fill="#EE3E9A" class="tw"/><circle cx="22" cy="108" r="10" fill="#F58634" class="pu"/><circle cx="84" cy="112" r="6" fill="#3DBFA3" class="tw" style="animation-delay:-1s"/><circle cx="124" cy="50" r="5" fill="#EE3E9A" class="fl2"/><circle cx="108" cy="8" r="6" fill="#F58634" class="tw" style="animation-delay:-.6s"/><circle cx="176" cy="60" r="5" fill="#FDB927" class="tw"/><circle cx="8" cy="70" r="7" fill="#FDB927" class="fl2"/>`;
+return `<svg viewBox="0 0 400 160" aria-hidden="true"><defs><linearGradient id="${p}l" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FDB927"/><stop offset="1" stop-color="#3DBFA3"/></linearGradient><linearGradient id="${p}p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E1348"/><stop offset="1" stop-color="#EE3E9A"/></linearGradient><linearGradient id="${p}s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F58634"/><stop offset="1" stop-color="#B8548A"/></linearGradient></defs>${half}<g transform="translate(400 0) scale(-1 1)">${half}</g><path d="M168 86C176 56 224 56 232 86C216 78 184 78 168 86Z" fill="#1E1348"/><path d="M200 156C170 140 164 106 200 88C236 106 230 140 200 156Z" fill="#2A1A5E"/><path d="M200 150C184 132 186 116 200 108C214 116 216 132 200 150Z" fill="#3DBFA3" class="pu"/><circle cx="200" cy="34" r="15" fill="#FDB927" class="pu"/></svg>`}
+$("#orT").innerHTML=orn("a");$("#orB").innerHTML=orn("b");
+const fan=`<path d="M0 20C30 4 50 30 40 52C28 68 8 66 0 62Z" fill="#8FD6A0"/><path d="M0 40C20 30 38 44 34 60C26 70 10 68 0 66Z" fill="#3DBFA3"/><g class="sw"><path d="M0 62C26 58 46 70 44 96C30 108 10 104 0 94Z" fill="#B8205E"/><path d="M0 70C20 70 36 80 34 94C24 100 10 98 0 92Z" fill="#F58634"/></g>`;
+$("#sdL").innerHTML=fan;$("#sdR").innerHTML=fan;
+const t=new Date(2026,11,18),now=new Date(),dd=Math.ceil((new Date(t.getFullYear(),t.getMonth(),t.getDate())-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
+$("#count").textContent=dd>1?`Faltan ${dd} días`:dd===1?"¡Es mañana!":dd===0?"✨ ¡Hoy es el día! ✨":"¡Gracias por acompañarnos!";
+</script>
+</body>
+</html>
